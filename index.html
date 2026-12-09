@@ -1,11 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
+<html lang="zh-CN">
+<head>
     <meta charset="utf-8">
-    <title>Stargazers log</title>
-  </head>
-  <body>
-    <h1>Stargazers log</h1>
-    <p>A log of the repositories I've starred.</p>
-  </body>
+    <title>我的第一个网页计算器</title>
+    <style>
+        /* 这里稍微加点样式，让它好看点 */
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        input, select, button { font-size: 16px; padding: 5px; margin: 5px 0; }
+        #result { font-weight: bold; color: blue; margin-top: 10px;}
+    </style>
+</head>
+<body>
+    <h1>Stargazers log 计算器</h1>
+    <p>A log of the repositories I've starred.</p >
+    
+    <!-- 网页的界面 -->
+    <input type="number" id="num1" placeholder="输入第一个数字">
+    <select id="operator">
+        <option value="+">+</option>
+        <option value="-">-</option>
+        <option value="*">*</option>
+        <option value="/">/</option>
+    </select>
+    <input type="number" id="num2" placeholder="输入第二个数字">
+    <button onclick="calculate()">计算</button>
+
+    <div id="result">结果显示在这里</div>
+
+    <!-- 网页的计算逻辑 (JavaScript) -->
+    <script>
+        function calculate() {
+            // 获取输入的两个数字
+            let a = parseFloat(document.getElementById('num1').value);
+            let b = parseFloat(document.getElementById('num2').value);
+            // 获取选择的符号
+            let op = document.getElementById('operator').value;
+            let res = "ERROR";
+
+            // 这就是跟你 C++ 一样的逻辑
+            if (op === "+") res = a + b;
+            else if (op === "-") res = a - b;
+            else if (op === "*") res = a * b;
+            else if (op === "/") {
+                if (b === 0) res = "不能除以0";
+                else res = a / b;
+            }
+
+            // 把结果显示在网页上
+            document.getElementById('result').innerText = "结果: " + res;
+        }
+    </script>
+</body>
 </html>
